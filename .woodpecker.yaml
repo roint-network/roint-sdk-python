@@ -1,0 +1,59 @@
+# CI on the ROInt server's Woodpecker (https://ci.roint.network): secret, dependency and code
+# scans, then tests and the package build on every supported Python.
+
+when:
+  - event: [pull_request, manual]
+  - event: push
+    branch: main
+
+steps:
+  - name: secrets
+    image: zricethezav/gitleaks:v8.30.0
+    commands:
+      - gitleaks dir --redact --no-banner -v .
+
+  - name: dependencies
+    image: aquasec/trivy:0.75.0
+    commands:
+      - trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress .
+
+  - name: code-scan
+    image: semgrep/semgrep:1.181.0
+    failure: ignore # report-only until the first findings are triaged
+    commands:
+      - semgrep scan --config p/default --severity ERROR --error --metrics off --quiet
+
+  - name: test-3.9
+    image: python:3.9-slim
+    commands:
+      - pip install -q -e ".[dev]"
+      - pytest -q
+
+  - name: test-3.10
+    image: python:3.10-slim
+    commands:
+      - pip install -q -e ".[dev]"
+      - pytest -q
+
+  - name: test-3.11
+    image: python:3.11-slim
+    commands:
+      - pip install -q -e ".[dev]"
+      - pytest -q
+
+  - name: test-3.12
+    image: python:3.12-slim
+    commands:
+      - pip install -q -e ".[dev]"
+      - pytest -q
+
+  - name: test-3.13
+    image: python:3.13-slim
+    commands:
+      - pip install -q -e ".[dev]"
+      - pytest -q
+
+  - name: package
+    image: python:3.13-slim
+    commands:
+      - pip install -q build && python -m build
