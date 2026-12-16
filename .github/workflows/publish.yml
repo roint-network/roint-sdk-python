@@ -1,0 +1,49 @@
+# Publishes `roint` to PyPI when a GitHub release is published (or by hand from the Actions tab).
+# Uses PyPI trusted publishing (OIDC): no PyPI token is stored in this repository. On pypi.org,
+# add a (pending) trusted publisher: project roint, owner roint-network, repository
+# roint-sdk-python, workflow publish.yml, environment pypi.
+
+name: publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine pytest pycryptodome
+      - run: python -m build
+      - run: twine check dist/*
+      - run: pip install dist/*.whl && pytest -q -m "not live"
+      - name: The release tag matches pyproject.toml
+        if: github.event_name == 'release'
+        run: test "v$(python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')" = "${{ github.event.release.tag_name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
