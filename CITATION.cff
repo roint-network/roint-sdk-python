@@ -1,0 +1,21 @@
+# How to cite this repository. GitHub shows it as "Cite this repository".
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "ROInt Python SDK"
+type: software
+authors:
+  - name: "ROInt.network contributors"
+    website: "https://roint.network"
+abstract: "Python SDK for the ROInt Open API: client, proof verification, daily datasets, and pandas helpers for electronic-nose sensor data."
+repository-code: "https://github.com/roint-network/roint-sdk-python"
+url: "https://roint.network"
+license: Apache-2.0
+keywords:
+  - "machine olfaction"
+  - "electronic nose"
+  - "SDK"
+  - "Python"
+  - "pandas"
+  - "open data"
+version: "0.1.0"
+date-released: 2026-12-15
