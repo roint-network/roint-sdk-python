@@ -1,5 +1,9 @@
 # roint — Python SDK for the ROInt Open API
 
+[![PyPI](https://img.shields.io/pypi/v/roint)](https://pypi.org/project/roint/)
+[![Python](https://img.shields.io/pypi/pyversions/roint)](https://pypi.org/project/roint/)
+[![licence](https://img.shields.io/pypi/l/roint)](LICENSE)
+
 Open sensor data from **ROInt Nodes** (ESP32 electronic noses around the world), with proofs on
 the Peaq blockchain: nodes, raw readings, signed uploads and their Merkle proofs, daily open
 datasets (CSV and Parquet, CC BY 4.0), guided sample sessions, smell events, tROINT rewards, and
@@ -10,6 +14,8 @@ pip install roint                 # client + proof verification (standard librar
 pip install "roint[pandas]"       # DataFrames and Parquet
 pip install "roint[rewards]"      # rebuild tROINT reward roots (keccak-256)
 ```
+
+Package: [pypi.org/project/roint](https://pypi.org/project/roint/) · TypeScript: [`npm install @roint/sdk`](https://www.npmjs.com/package/@roint/sdk) ([roint-sdk](https://github.com/roint-network/roint-sdk))
 
 ## Quickstart
 
@@ -84,7 +90,7 @@ ROINT_BASE_URL=http://localhost:3000/v1 pytest -m live          # against a runn
 ```
 
 The offline tests pin the network server's own Merkle vector and the reward-tree values shared
-with the TypeScript SDK and the contracts. API contract: https://roint.network/v1/openapi.json ·
+with the [TypeScript SDK](https://www.npmjs.com/package/@roint/sdk) and the contracts. API contract: https://roint.network/v1/openapi.json ·
 reference: https://roint.network/developers/reference.
 
 Apache-2.0. Data returned by the API: CC BY 4.0.
