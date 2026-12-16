@@ -13,6 +13,9 @@ authors = [{ name = "ROInt.network" }]
 keywords = ["roint", "air quality", "electronic nose", "open data", "depin", "peaq", "merkle"]
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Development Status :: 4 - Beta",
+  "Typing :: Typed",
   "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
   "Intended Audience :: Science/Research",
@@ -29,6 +32,8 @@ dev = ["pytest>=8", "pycryptodome>=3.19"]
 Homepage = "https://roint.network/developers"
 Source = "https://github.com/roint-network/roint-sdk-python"
 API = "https://roint.network/developers/reference"
+Documentation = "https://roint.network/developers/sdk-python"
+Changelog = "https://github.com/roint-network/roint-sdk-python/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/roint"]
