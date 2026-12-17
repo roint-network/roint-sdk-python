@@ -4,6 +4,10 @@ message: If you use this work, please cite it as below.
 title: "ROInt Python SDK"
 type: software
 authors:
+  - given-names: "Janak Singh"
+    family-names: "Raikhola"
+    orcid: "https://orcid.org/0009-0000-7974-8107"
+    affiliation: "ROInt (Real-time Olfactory Intelligence Network)"
   - name: "ROInt.network contributors"
     website: "https://roint.network"
 abstract: "Python SDK for the ROInt Open API: client, proof verification, daily datasets, and pandas helpers for electronic-nose sensor data."
