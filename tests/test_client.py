@@ -49,3 +49,8 @@ def test_errors_and_rate_limit_retry(monkeypatch):
         Client().node("0000000000000000")
     assert caught.value.status == 404 and caught.value.code == "not_found"
     assert attempts["n"] == 2
+
+
+def test_rejects_non_http_base_url():
+    with pytest.raises(ValueError):
+        Client(base_url="file:///etc/passwd")

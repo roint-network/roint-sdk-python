@@ -14,6 +14,13 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence, Union
 
 from .errors import RointError
 
+
+def _http_url(url: str) -> str:
+    """Only http(s) URLs: urllib would otherwise also open file:// and other schemes."""
+    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+        raise ValueError(f"Expected an http(s) URL, got {url!r}.")
+    return url
+
 __version__ = "0.1.0"
 DEFAULT_BASE_URL = "https://roint.network/v1"
 MAX_READINGS_WINDOW = timedelta(days=7)
@@ -58,7 +65,7 @@ class Client:
 
     def __init__(self, api_key: Optional[str] = None, base_url: str = DEFAULT_BASE_URL, timeout: float = 30.0, max_retries: int = 3):
         self.api_key = api_key
-        self.base_url = base_url.rstrip("/")
+        self.base_url = _http_url(base_url).rstrip("/")
         self.timeout = timeout
         self.max_retries = max_retries
         self.rate_limit = RateLimit()
@@ -78,6 +85,7 @@ class Client:
         for attempt in range(self.max_retries + 1):
             request = urllib.request.Request(url, data=data, headers=headers, method=method)
             try:
+                # nosemgrep: dynamic-urllib-use-detected -- base_url is checked to be http(s) in __init__
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     self._remember_limits(response.headers)
                     payload = response.read()
