@@ -7,7 +7,7 @@ import json
 import urllib.request
 from typing import Any, Dict, Iterable, Optional
 
-from .client import __version__
+from .client import __version__, _http_url
 
 AGUNG_RPC = "https://wss-async-agung.peaq.xyz"
 
@@ -37,11 +37,12 @@ def dataset_payload(day: str, sha256_hex: str, cid: Optional[str] = None) -> str
 def transaction_data(tx_hash: str, rpc_url: str = AGUNG_RPC, timeout: float = 15.0) -> str:
     """The data (input) of a Peaq transaction, decoded as text."""
     request = urllib.request.Request(
-        rpc_url,
+        _http_url(rpc_url),
         data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_getTransactionByHash", "params": [tx_hash]}).encode(),
         # Public RPCs often refuse urllib's default User-Agent (403), so name ourselves.
         headers={"Content-Type": "application/json", "User-Agent": f"roint-python/{__version__}"},
     )
+    # nosemgrep: dynamic-urllib-use-detected -- rpc_url is checked to be http(s) above
     with urllib.request.urlopen(request, timeout=timeout) as response:
         result = json.loads(response.read()).get("result")
     if not result:
