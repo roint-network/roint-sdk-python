@@ -21,7 +21,7 @@ def _http_url(url: str) -> str:
         raise ValueError(f"Expected an http(s) URL, got {url!r}.")
     return url
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 DEFAULT_BASE_URL = "https://roint.network/v1"
 MAX_READINGS_WINDOW = timedelta(days=7)
 

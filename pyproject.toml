@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "roint"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python SDK for the ROInt Open API: open sensor data, Merkle proofs on Peaq, datasets, sample sessions, rewards, and AI modules."
 readme = "README.md"
 license = "Apache-2.0"
