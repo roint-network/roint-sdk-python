@@ -7,6 +7,17 @@ Each release is an annotated tag `vX.Y.Z` with a GitHub Release built from its s
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
+### Security
+
+- `Client(base_url=...)` and `proofs.transaction_data(rpc_url=...)` refuse URLs that are not `http://` or `https://`.
+
+### Changed
+
+- `CITATION.cff` names the researcher with ORCID iD.
+- CI: the code scan is a blocking check; GitHub Actions are pinned to commit SHAs.
+
 ## [0.1.0] - first public release
 
 ### Added
